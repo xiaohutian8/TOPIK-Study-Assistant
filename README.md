@@ -1,6 +1,6 @@
 # TOPIK 韩语备考本 · Korean Study Assistant
 
-**[先做 3 题](https://xiaohutian8.github.io/TOPIK-Study-Assistant/try/)**　·　[打开完整备考本](https://xiaohutian8.github.io/TOPIK-Study-Assistant/)　·　[下载离线版](https://github.com/xiaohutian8/TOPIK-Study-Assistant/raw/refs/heads/main/index.html)
+**[先做 3 题](https://xiaohutian8.github.io/TOPIK-Study-Assistant/try/)**　·　[打开完整备考本](https://xiaohutian8.github.io/TOPIK-Study-Assistant/)　·　[下载离线版](https://xiaohutian8.github.io/TOPIK-Study-Assistant/try/download.html)
 
 周六想和朋友一起出发，哪一班火车还有两个人的位置？读完车票下面的小字再选。接下来听一段男女对话，最后用两个词补全句子。每题答完都能看完整中文翻译和解析。
 
@@ -26,7 +26,7 @@
 
 ## 在手机上使用
 
-- 用系统浏览器打开网页版，可以将网页添加到主屏幕。首次加载约 37 MB。要离线使用，可以下载完整的 `index.html`，再用浏览器打开。
+- 用系统浏览器打开网页版，可以将网页添加到主屏幕。首次加载约 37 MB。要离线使用，可以[下载完整的 HTML 文件](https://xiaohutian8.github.io/TOPIK-Study-Assistant/try/download.html)，再用浏览器打开。
 - 初级词表、闪卡变形和听力均内置韩语合成语音。对话区分男声和女声。可暂停、慢听，展开原文后，点某一行即可单独重听。其他短文和例句朗读可能需要设备自带的韩语语音。
 - 搜索框支持原形、已收录的变形和中文释义。例如，输入 `빌렸어요` 可以找到 `빌리다`，再点「去那天」跳到词表。
 - 如果旧题已经作答，会保留相应的作答记录。旧小测可以切换到新版。实用文或周测要更换已作答的材料，可以先导出备份，再点该模块的「清空重做」。

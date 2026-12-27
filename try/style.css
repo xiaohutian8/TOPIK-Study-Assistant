@@ -200,3 +200,12 @@ footer { text-align:center; font-size:12px; margin:24px 0 30px }
 @media(min-width:1070px) {
   #question { white-space:pre-line }
 }
+
+.offline { max-width:680px; margin:clamp(21px,5vw,60px) auto; background:var(--paper); border:1px solid var(--rule); border-radius:24px; padding:clamp(22px,5vw,52px) }
+.offline h1 { font-size:clamp(27px,5vw,36px) }
+.offline h2 { font-size:21px; margin:0 0 9px }
+.offline p:not(.eyebrow) { line-height:1.8; color:var(--sub); margin:13px 0; overflow-wrap:anywhere }
+.offline p a { text-decoration:underline; text-underline-offset:3px }
+.offline .primary { width:100%; margin:12px 0 28px; padding-inline:10px }
+.offline .back, .saveBook { display:inline-block; font-weight:650; padding:12px 0; text-decoration:underline; text-underline-offset:4px }
+.saveBook { margin:0 0 10px; font-size:15px }
