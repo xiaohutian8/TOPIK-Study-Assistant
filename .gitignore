@@ -3,3 +3,10 @@
 !/.nojekyll
 !/README.md
 !/index.html
+!/try/
+/try/*
+!/try/index.html
+!/try/quiz.js
+!/try/style.css
+!/try/dialogue.mp3
+!/try/preview.png

@@ -1,8 +1,18 @@
-# TOPIK Study Assistant · 韩语备考本
+# TOPIK 韩语备考本 · Korean Study Assistant
 
-[打开网页版](https://xiaohutian8.github.io/TOPIK-Study-Assistant/) · 手机和电脑都能用，无需登录。
+**[先做 3 题](https://xiaohutian8.github.io/TOPIK-Study-Assistant/try/)**　·　[打开完整备考本](https://xiaohutian8.github.io/TOPIK-Study-Assistant/)　·　[下载离线版](https://github.com/xiaohutian8/TOPIK-Study-Assistant/raw/refs/heads/main/index.html)
+
+周六想和朋友一起出发，哪一班火车还有两个人的位置？读完车票下面的小字再选。接下来听一段男女对话，最后用两个词补全句子。每题答完都能看完整中文翻译和解析。
+
+[![点击做题。周六有四班火车，哪一班还能买到两张票？](try/preview.png)](https://xiaohutian8.github.io/TOPIK-Study-Assistant/try/)
+
+[Try a reading, listening and vocabulary quiz](https://xiaohutian8.github.io/TOPIK-Study-Assistant/try/) in Korean with Chinese explanations. No sign-in. The full workbook includes 44 beginner sets and runs offline as a single HTML file.
+
+## 每天背的 20 个词，今天就用上
 
 先用闪卡记当天的词，再做 6 道独立语境题。10 道双空题的正确答案会用齐这组 20 个词。答题中断后，回到当天点「继续未答题」就能找到下一题。
+
+如果想留着以后复习，可以点仓库右上角的 **Star**。分享给同学时，复制[三题小测](https://xiaohutian8.github.io/TOPIK-Study-Assistant/try/)的链接即可，链接里没有你的成绩。
 
 ## 学习内容
 
@@ -23,7 +33,7 @@
 
 ## 记录和隐私
 
-- 进度仅保存在当前浏览器中。网页版不接入统计服务，不会把学习记录传到仓库，也不向在线语音服务发送文本。
+- 三题小测只在当前页面内存中计分，刷新后清空。完整备考本的进度仅保存在当前浏览器中。网页版不接入统计服务，不会把学习记录传到仓库，也不向在线语音服务发送文本。
 - 同一浏览器配置可能共用进度。共用设备请使用独立的浏览器配置，清除网站数据前请导出备份。网页版和下载的文件各自保存记录。
 - 换设备时，在「设置/备份」导出 JSON，私下传到另一台设备后再导入。核对确认框里的记录数，确认后才会替换当前进度。备份含个人记录，请勿提交到仓库或附在公开 Issue 里。
 - [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) 会为安全目的记录访问者 IP。主动点击课程或考试链接会打开第三方网站。
