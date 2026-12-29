@@ -11,3 +11,6 @@
 !/try/dialogue.mp3
 !/try/preview.png
 !/try/download.html
+!/tests/
+/tests/*
+!/tests/study_smoke.py

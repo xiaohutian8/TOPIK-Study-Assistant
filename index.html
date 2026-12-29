@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uq2FtwJgLWqy9JHF8unkZgSXAkke8G+N5JbsQzmy3Gc=' 'sha256-fkBj3misOvzPR9DWsLFJcGFZLvSd5YlNp3EAcZfC7eE='; style-src 'unsafe-inline'; img-src data:; media-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uq2FtwJgLWqy9JHF8unkZgSXAkke8G+N5JbsQzmy3Gc=' 'sha256-zCqJTiuydHb/HGAa5MbmdWwbdF9bjvi3rbNleA+19wo='; style-src 'unsafe-inline'; img-src data:; media-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>韩语备考本 · 初级下册随课练习</title>
 <meta name="referrer" content="no-referrer">
@@ -51,10 +51,6 @@ a{color:var(--rose)}
 h1{margin:2px 0 6px;font-size:clamp(24px,5vw,34px);line-height:1.2;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .badge-pro{font:700 11px/1 var(--f-num);letter-spacing:.06em;padding:4px 8px;border-radius:999px;background:var(--rose);color:#fff}
 .sub{margin:0;color:var(--ink-2);max-width:44em;font-size:14px}
-.count{display:flex;align-items:baseline;gap:8px;cursor:pointer;padding:6px 12px;border-radius:10px;border:1px solid transparent;transition:all .15s}
-.count:hover{border-color:var(--line);background:var(--sheet)}
-.count b{font:700 clamp(38px,8vw,54px)/1 var(--f-num);color:var(--rose);font-variant-numeric:tabular-nums}
-.count span{color:var(--ink-2);font-size:13px;line-height:1.35}
 /* Mode tabs */
 .tabs{display:flex;flex-wrap:wrap;gap:8px}
 .tab{flex:1 1 150px;border:1.5px solid var(--line);background:var(--sheet);border-radius:10px;padding:10px 14px;text-align:left;transition:all .15s;display:flex;flex-direction:column;gap:2px}
@@ -370,6 +366,48 @@ h3{margin:0;font-size:17px}
 #settingsModal .save-hint{padding-top:8px;color:var(--ink-2);font-size:13px}
 #sheet .mini-round{margin-left:auto;font-size:13px;color:var(--ink-2)}
 @media(max-width:420px){.q .qt{line-height:1.7}.study-summary .study-count{font-size:12px}.q>.zh{font-size:14px}}
+/* Word review */
+.review-entry{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--sheet);color:var(--ink);font-weight:700;white-space:nowrap}
+.review-entry:hover,.review-entry.due{border-color:var(--rose);color:var(--rose)}
+.review-entry b{display:inline-grid;place-items:center;min-width:24px;min-height:24px;padding:0 6px;border-radius:30px;color:var(--rose);background:var(--rose-soft);font:700 15px var(--f-num)}
+.review-entry.due b{background:var(--rose);color:var(--sheet)}
+#reviewDialog{width:min(540px,calc(100% - 24px));max-width:100%;max-height:90vh;max-height:90dvh;margin:auto;padding:clamp(14px,4vw,24px);color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 68px #111a3533;overscroll-behavior:contain}
+#reviewDialog::backdrop{background:rgb(12 23 47 / .48)}
+body:has(#reviewDialog[open]){overflow:hidden}
+.review-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#reviewTitle{color:var(--ink);font-size:21px;margin:0}
+#reviewDialog button{min-height:42px}
+#reviewDialog .review-close{font-size:14px}
+.review-meta,.review-caption{font-size:13px;color:var(--ink-2);line-height:1.65}
+.review-meta{margin:6px 0 12px}
+.review-caption{margin:10px 0 0}
+#reviewDialog .review-face{display:flex;width:100%;align-items:center;flex-direction:column;gap:8px;justify-content:center;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:19px 12px;min-height:158px;white-space:normal;overflow-wrap:anywhere}
+#reviewDialog .review-face .fc-ko{font-size:clamp(28px,7vw,40px);line-height:1.4}
+#reviewDialog .fc-conj{margin-top:10px}
+.review-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+#reviewDialog .review-choices button{display:grid;gap:1px;line-height:1.5;text-align:center;min-height:60px;justify-items:center;font-weight:700;white-space:normal;padding:7px}
+#reviewDialog .review-choices small{font-size:12px;font-weight:400}
+.review-end{background:var(--paper);padding:24px 14px;border-radius:14px;text-align:center}
+.review-end strong{font-size:19px}
+#reviewDialog .review-end p{margin:9px auto;max-width:28em}
+#reviewDialog .review-foot{margin-top:14px;justify-content:flex-start;gap:8px}
+#reviewDialog .review-foot button{font-size:13px}
+#reviewDialog .review-foot .remove-review{margin-inline-start:auto;color:var(--ink-2)}
+.review-fail{color:var(--rose);font-size:14px}
+#reviewDialog .review-foot .star{display:inline-flex;align-items:center;justify-content:center;min-width:42px;font-size:21px;position:static}
+#reviewDialog .review-foot .star[aria-pressed=true]{color:var(--rose)}
+#reviewDialog .review-choices .review-known{background:var(--rose);color:var(--sheet)}
+#reviewDialog .review-choices .review-known:hover{filter:brightness(.88)}
+@media(max-width:455px){
+ #reviewDialog .review-foot{gap:5px}#reviewDialog .review-foot button{padding:6px 8px}
+ #reviewDialog .review-foot .star{min-width:36px}.review-entry{font-size:14px;gap:6px}
+ .top:has(.review-entry){position:relative;padding-top:2px;gap:6px}
+ .top:has(.review-entry) .eyebrow{font-size:11px;letter-spacing:0;padding-block:5px;margin-bottom:6px;max-width:calc(100% - 106px);overflow-wrap:anywhere}
+ .top>.review-entry{position:absolute;right:0;top:0;min-height:34px;padding:4px 8px;border-radius:8px;font-size:12px}
+ .top>.review-entry b{font-size:13px;min-width:21px;min-height:21px}
+}
+@media(max-width:355px){#reviewDialog .review-foot{display:grid;grid-template-columns:1fr 1fr}#reviewDialog .review-foot button{width:100%}#reviewDialog .review-foot .star{justify-self:center}}
+@media print{#reviewDialog,.review-entry,.add-review{display:none!important}}
 </style>
 </head>
 <body>
@@ -380,12 +418,12 @@ h3{margin:0;font-size:17px}
       <h1>TOPIK 4 级备考本 <span class="badge-pro">初级下册 · 随课版</span></h1>
       <p class="sub">跟课背词　/　听写与变形　/　听力和阅读　/　每周限时测验</p>
     </div>
-    <div class="count" id="count" title="点击修改目标考试日期"></div>
+    <button class="review-entry" id="reviewBtn" type="button" aria-haspopup="dialog">今日复习</button>
   </header>
   <nav class="tabs" role="tablist" aria-label="备考模式">
     <button class="tab" id="tab-daily" type="button" role="tab" aria-selected="true">
-      <b>📅 30 周每日计划</b>
-      <small>天天有词 · 语法 · 模考打卡</small>
+      <b>📖 30 周学习计划</b>
+      <small>按组背词 · 语法 · 模考打卡</small>
     </button>
     <button class="tab" id="tab-plan" type="button" role="tab" aria-selected="false">
       <b>🗺 课程目录与计划</b>
@@ -446,15 +484,15 @@ h3{margin:0;font-size:17px}
 <button id="stop" type="button" hidden>■ 停止朗读</button>
 <div id="who" role="status" hidden></div>
 <div id="toast" role="status" hidden></div>
+<dialog id="reviewDialog" aria-labelledby="reviewTitle"></dialog>
 <div class="modal-bg" id="settingsModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="shead">
-      <h3 id="modalTitle">目标考试与数据备份</h3>
+      <h3 id="modalTitle">学习设置与数据备份</h3>
       <button class="ib" id="closeModal" type="button" aria-label="关闭">✕</button>
     </div>
     <p class="note">仅在当前浏览器中保存进度。换设备请自行导出和导入，备份文件含个人记录，请勿公开。</p>
-    <div class="field"><label for="cfgTitle">目标考试标题</label><input id="cfgTitle" type="text"></div>
-    <div class="field"><label for="cfgExam">目标考试日期</label><input id="cfgExam" type="date"></div>
+    <div class="field"><label for="cfgTitle">学习目标</label><input id="cfgTitle" type="text"></div>
     <div class="field">
       <label>进度备份与恢复</label>
       <div class="tools">
@@ -551,52 +589,42 @@ var YT_S1="https://www.youtube.com/playlist?list=PL4TXn6tC8zag6iEmKTXCqDoXV-4Z9s
 var YT_M1="https://www.youtube.com/playlist?list=PL4TXn6tC8zagt1wnlkHmpUvDNsvI0dNoE";
 var YT_M2="https://www.youtube.com/playlist?list=PL4TXn6tC8zajGkjiZu7Fe8Wz7sAYGTrhq";
 var YT_GR="https://www.youtube.com/playlist?list=PL4TXn6tC8zagCZS9K-1dI3LJGvDaQfy34";
-var DAY=864e5, WD=["日","一","二","三","四","五","六"], CIRC=["①","②","③","④"];
-var days=[], idxCounter=0;
-function pushDay(t,week,stage,type,extra){
-  var d=new Date(t);
-  days.push(Object.assign({i:idxCounter++,t:t,m:d.getUTCMonth()+1,d:d.getUTCDate(),wd:d.getUTCDay(),week:week,stage:stage,type:type},extra||{}));
+var DAY=864e5, CIRC=["①","②","③","④"];
+var days=[];
+function pushDay(week,stage,type,extra){
+  days.push(Object.assign({i:days.length,week,stage,type},extra||{}));
 }
-
 var SYNC_ORDER=Array.from({length:29},function(_,i){return 15+i});
-const firstVisit=new Date();
-var histStart=Date.UTC(firstVisit.getFullYear(),firstVisit.getMonth(),firstVisit.getDate());
-try{
- const key='topik-web-v1-start', saved=Number(localStorage.getItem(key));
- if(Number.isSafeInteger(saved)&&saved%DAY===0&&saved>=Date.UTC(1990,0,1)&&saved<Date.UTC(2199,0,1))histStart=saved;
- else localStorage.setItem(key,String(histStart));
-}catch(e){}
-for(var s=0;s<8;s++) pushDay(histStart+s*DAY,1,1,"s1_words",{set:s,seq:s+1});
-pushDay(histStart+8*DAY,1,1,"s1_review",{});
-for(var s=8;s<14;s++) pushDay(histStart+(s+1)*DAY,2,1,"s1_words",{set:s,seq:s+1});
-pushDay(histStart+15*DAY,2,1,"s1_review",{});
-pushDay(histStart+16*DAY,3,1,"s1_words",{set:14,seq:15});
-var curT=histStart+17*DAY;
+for(var s=0;s<8;s++) pushDay(1,1,"s1_words",{set:s,seq:s+1});
+pushDay(1,1,"s1_review",{});
+for(var s=8;s<14;s++) pushDay(2,1,"s1_words",{set:s,seq:s+1});
+pushDay(2,1,"s1_review",{});
+pushDay(3,1,"s1_words",{set:14,seq:15});
 var syncPtr=0;
-for(var k=0;k<5;k++){ pushDay(curT,3,1,"s1_words",{set:SYNC_ORDER[syncPtr],seq:16+syncPtr}); syncPtr++; curT+=DAY; }
-pushDay(curT,3,1,"s1_review",{}); curT+=DAY; 
+for(var k=0;k<5;k++){ pushDay(3,1,"s1_words",{set:SYNC_ORDER[syncPtr],seq:16+syncPtr}); syncPtr++; }
+pushDay(3,1,"s1_review",{});
 
 for(var w=4;w<=7;w++){
-  for(var k=0;k<6;k++){ pushDay(curT,w,1,"s1_words",{set:SYNC_ORDER[syncPtr],seq:16+syncPtr}); syncPtr++; curT+=DAY; }
-  pushDay(curT,w,1,"s1_review",{}); curT+=DAY;
+  for(var k=0;k<6;k++){ pushDay(w,1,"s1_words",{set:SYNC_ORDER[syncPtr],seq:16+syncPtr}); syncPtr++; }
+  pushDay(w,1,"s1_review",{});
 }
 
 var s1FinalBlocks=[[0,11],[11,22],[22,33],[33,44]];
-for(var k=0;k<4;k++){ pushDay(curT,8,1,"s1_flex",{title:"初级总复习 · 第 "+(s1FinalBlocks[k][0]+1)+"–"+s1FinalBlocks[k][1]+" 组",range:s1FinalBlocks[k]}); curT+=DAY; }
-pushDay(curT,8,1,"s1_mock",{title:"TOPIK I 全真模考（第 102 届）",paper:102}); curT+=DAY;
-pushDay(curT,8,1,"s1_mock",{title:"TOPIK I 全真模考（第 96 届）",paper:96}); curT+=DAY;
-pushDay(curT,8,1,"s1_flex",{title:"初级收官 · 错词清零日",range:[0,44]}); curT+=DAY;
+for(var k=0;k<4;k++){ pushDay(8,1,"s1_flex",{title:"初级总复习 · 第 "+(s1FinalBlocks[k][0]+1)+"–"+s1FinalBlocks[k][1]+" 组",range:s1FinalBlocks[k]}); }
+pushDay(8,1,"s1_mock",{title:"TOPIK I 全真模考（第 102 届）",paper:102});
+pushDay(8,1,"s1_mock",{title:"TOPIK I 全真模考（第 96 届）",paper:96});
+pushDay(8,1,"s1_flex",{title:"初级收官 · 错词清零日",range:[0,44]});
 
 
 var t4Idx=0;
 for(var w=9;w<=23;w++){
   var weekStartT4=t4Idx;
   for(var k=0;k<4;k++){
-    pushDay(curT,w,2,"s2_words",{t4:t4Idx,gram:t4Idx}); t4Idx++; curT+=DAY;
+    pushDay(w,2,"s2_words",{t4:t4Idx,gram:t4Idx}); t4Idx++;
   }
-  pushDay(curT,w,2,"s2_write",{t4Range:[weekStartT4,t4Idx],wIdx:(w-9)%4}); curT+=DAY; // 周五
-  pushDay(curT,w,2,"s2_practice",{t4Range:[weekStartT4,t4Idx],paper:T2_PAPERS[(w-9)%T2_PAPERS.length]}); curT+=DAY; // 周六
-  pushDay(curT,w,2,"s2_review",{t4Range:[weekStartT4,t4Idx]}); curT+=DAY; // 周日
+  pushDay(w,2,"s2_write",{t4Range:[weekStartT4,t4Idx],wIdx:(w-9)%4});
+  pushDay(w,2,"s2_practice",{t4Range:[weekStartT4,t4Idx],paper:T2_PAPERS[(w-9)%T2_PAPERS.length]});
+  pushDay(w,2,"s2_review",{t4Range:[weekStartT4,t4Idx]});
 }
 
 var sprintPapers=[102,96,91,83,64,60,52,47,41,37,36,35];
@@ -606,18 +634,18 @@ for(var w=24;w<=30;w++){
   var bStart=((w-24)*8)%60, bEnd=Math.min(60,bStart+10);
   for(var dow=0;dow<7;dow++){
     if(isExamWeek&&dow===6){
-      pushDay(curT,w,3,"exam",{title:"TOPIK II 结课复盘"}); curT+=DAY;
+      pushDay(w,3,"exam",{title:"TOPIK II 结课复盘"});
     } else if(isExamWeek&&dow===5){
-      pushDay(curT,w,3,"s3_rest",{title:"考前一天 · 轻复习与物品准备"}); curT+=DAY;
+      pushDay(w,3,"s3_rest",{title:"考前一天 · 轻复习与物品准备"});
     } else if(dow===0||dow===3){
       var pNo=sprintPapers[spIdx%sprintPapers.length]; spIdx++;
-      pushDay(curT,w,3,"s3_mock",{title:"TOPIK II 全真模考 · 第 "+pNo+" 届",paper:pNo,t4Range:[bStart,bEnd]}); curT+=DAY;
+      pushDay(w,3,"s3_mock",{title:"TOPIK II 全真模考 · 第 "+pNo+" 届",paper:pNo,t4Range:[bStart,bEnd]});
     } else if(dow===1||dow===4){
-      pushDay(curT,w,3,"s3_analyze",{title:"真题复盘 + 53 题限时套写",t4Range:[bStart,bEnd],wIdx:2}); curT+=DAY;
+      pushDay(w,3,"s3_analyze",{title:"真题复盘 + 53 题限时套写",t4Range:[bStart,bEnd],wIdx:2});
     } else if(dow===2){
-      pushDay(curT,w,3,"s3_vocab",{title:"4 级中级词库分块抽测（第 "+(bStart+1)+"–"+bEnd+" 组）",t4Range:[bStart,bEnd]}); curT+=DAY;
+      pushDay(w,3,"s3_vocab",{title:"4 级中级词库分块抽测（第 "+(bStart+1)+"–"+bEnd+" 组）",t4Range:[bStart,bEnd]});
     } else {
-      pushDay(curT,w,3,"s3_vocab",{title:"本周错词本 & 高频语法清零",t4Range:[0,60]}); curT+=DAY;
+      pushDay(w,3,"s3_vocab",{title:"本周错词本 & 高频语法清零",t4Range:[0,60]});
     }
   }
 }
@@ -636,7 +664,7 @@ function syllabus(l){
  let select=h('select',{class:'lsel','aria-label':'按课程跳转',onchange:function(){if(this.value!=='')goTo(days[Number(this.value)])}},h('option',{value:''},'按课次跳转…'));
  days.forEach(d=>{
   let info=lessonAt(d);
-  if(info)select.append(h('option',{value:String(d.i)},d.m+'/'+d.d+' ｜ 第'+info.no+'课 · '+info.t+'（'+info.eps.join('/')+'集）'))
+  if(info)select.append(h('option',{value:String(d.i)},'第 '+d.seq+' 组 ｜ 第'+info.no+'课 · '+info.t+'（'+info.eps.join('/')+'集）'))
  });
  return select;
 }
@@ -715,7 +743,7 @@ function unitNav(l){
  let row=h('div',{class:'tools footnav'});
  for(let a of [-1,1]){
   let d=days[sel+a];
-  if(d)row.append(h('button',{type:'button',class:'tb'+(a===1?' accent':''),onclick:()=>goTo(d)},(a===1?'下一天　':'上一天　')+(d.type==='s1_words'?SETS[d.set].t:d.type==='s1_review'?'本周复习':d.type==='s1_mock'?'全真模考':d.type==='s1_flex'?'阶段复习':'进入中级')))
+  if(d)row.append(h('button',{type:'button',class:'tb'+(a===1?' accent':''),onclick:()=>goTo(d)},(a===1?'下一项　':'上一项　')+(d.type==='s1_words'?SETS[d.set].t:d.type==='s1_review'?'本周复习':d.type==='s1_mock'?'全真模考':d.type==='s1_flex'?'阶段复习':'进入中级')))
  }
  return row;
 }
@@ -736,7 +764,7 @@ function earlyReview(){
 }
 function indexPanel(){
  let div=h('div',{class:'ix'});
- COURSE.forEach(l=>{let d=days[dayIndexForS1Set(l.n)];div.append(h('button',{class:'ixitem',type:'button',onclick:()=>goTo(d)},h('small',null,d.m+'/'+d.d+'　· 第 '+l.no+' 课'),h('b',null,l.t),h('span',null,'第 '+l.eps.join('、')+' 集　→')))});
+ COURSE.forEach(l=>{let d=days[dayIndexForS1Set(l.n)];div.append(h('button',{class:'ixitem',type:'button',onclick:()=>goTo(d)},h('small',null,'第 '+d.seq+' 组　· 第 '+l.no+' 课'),h('b',null,l.t),h('span',null,'第 '+l.eps.join('、')+' 集　→')))});
  return div
 }
 function companion(){
@@ -787,8 +815,39 @@ function weekWords(w){var out=[];weekDays(w).forEach(function(x){if(x.type==="s1
 function rangeS1Words(a,b){var out=[];SETS.slice(a,b).forEach(function(s){out=out.concat(s.w)});return out}
 function rangeS2Words(a,b){var out=[];T4_SETS.slice(a,b).forEach(function(s){out=out.concat(s.w)});return out}
 var LS="topik-web-v1-progress", LSA="topik-web-v1-answers", LSCFG="topik-web-v1-settings";
-var st={done:{},hard:{},streak:{},dict:[]};
-var cfg={exam:"",title:"한국어  /  TOPIK II　·　目标 4 级",rate:0.9,theme:"",voice:""};
+/* Each device keeps its own schedule. Exact repeats share a card, different senses stay separate. */
+const reviewIntervals=[1,3,7,14,30];
+const reviewCatalog=new Map(), reviewByWord=new Map();
+const reviewKey=w=>JSON.stringify([w.k,w.c]);
+for(const day of days){
+ const group=day.type==="s1_words"?SETS[day.set]:day.type==="s2_words"?T4_SETS[day.t4]:null;
+ if(!group)continue;
+ for(const word of group.w){
+  const key=reviewKey(word);
+  if(!reviewCatalog.has(key))reviewCatalog.set(key,{word,source:(day.stage===1?"初级":"中级")+" · 第 "+group.n+" 组"});
+  if(!reviewByWord.has(word.k))reviewByWord.set(word.k,[]);
+  if(!reviewByWord.get(word.k).includes(key))reviewByWord.get(word.k).push(key);
+ }
+}
+function reviewDay(){
+ const now=new Date();
+ return Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/DAY;
+}
+function validatedReview(saved){
+ const result={};
+ if(saved===undefined)return result;
+ check(fields(saved)&&Object.keys(saved).length<=reviewCatalog.size);
+ for(const [key,row] of Object.entries(saved)){
+  check(reviewCatalog.has(key)&&fields(row));
+  check(Number.isSafeInteger(row.due)&&row.due>=0&&row.due<100000);
+  check(Number.isInteger(row.level)&&row.level>=0&&row.level<reviewIntervals.length);
+  check(row.repeat===undefined||typeof row.repeat==="boolean");
+  result[key]={due:row.due,level:row.level,...(row.repeat?{repeat:true}:{})};
+ }
+ return result;
+}
+var st={done:{},hard:{},streak:{},dict:[],review:{}};
+var cfg={title:"한국어  /  TOPIK II　·　目标 4 级",rate:0.9,theme:"",voice:""};
 function upgradePairs(aa){
   Object.entries(aa||{}).forEach(([id,rec])=>{
     const day=days[Number(id.slice(1))];
@@ -814,16 +873,9 @@ function validCalendar(timeline){
  return Array.isArray(timeline)&&timeline.length===days.length&&timeline.every((t,i)=>
   Number.isSafeInteger(t)&&t%DAY===0&&t>=Date.UTC(1990,0,1)&&t<Date.UTC(2200,0,1)&&(!i||t>timeline[i-1]));
 }
-function setCalendar(timeline){
- if(!validCalendar(timeline))return;
- days.forEach((day,i)=>{
-  const t=timeline[i],date=new Date(t);
-  Object.assign(day,{t,m:date.getUTCMonth()+1,d:date.getUTCDate(),wd:date.getUTCDay()});
- });
-}
-try{setCalendar(JSON.parse(localStorage.getItem(LS+"-dates")||"null"))}catch(e){}
 function progressOf(value){
- return {done:Object.keys(value.done).map(Number).sort((a,b)=>a-b),hard:Object.keys(value.hard).sort(),streak:value.streak,dict:value.dict};
+ return {done:Object.keys(value.done).map(Number).sort((a,b)=>a-b),hard:Object.keys(value.hard).sort(),streak:value.streak,dict:value.dict,
+  ...(Object.keys(value.review).length?{review:value.review}:{})};
 }
 var staleProgress=false, externalProgress=false;
 function storageWarning(text){
@@ -855,7 +907,7 @@ function safeKey(k){return k.length>0&&k.length<=300&&!Object.prototype.hasOwnPr
 function dayNumber(i){return Number.isInteger(i)&&i>=0&&i<days.length}
 function validatedState(s){
  check(fields(s)&&Array.isArray(s.done)&&Array.isArray(s.hard)&&s.done.every(dayNumber));
- const next={done:{},hard:{},streak:{},dict:[]};
+ const next={done:{},hard:{},streak:{},dict:[],review:validatedReview(s.review)};
  s.done.forEach(i=>next.done[i]=1);
  s.hard.forEach(k=>{check(shortString(k)&&safeKey(k));next.hard[k]=1});
  if(s.streak!==undefined){
@@ -901,7 +953,7 @@ function validatedConfig(c){
   else check(shortString(v)&&v.length<=500);
   if(k==="theme")check(["","dark","light"].includes(v));
   if(k==="exam"&&v)check(/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v);
-  next[k]=v;
+  if(k!=="exam")next[k]=v;
  }
  return next;
 }
@@ -914,7 +966,7 @@ function validateBackup(d){
  if(d.ans&&!(d.courseVersion>=3))answers=upgradePairs(d.courseVersion>=2?answers:cleanOld(answers));
  if(d.ans&&!(d.courseVersion>=5))answers=updatePractice5(answers);
  if(d.lastDay!==undefined)check(dayNumber(d.lastDay));if(d.calendar!==undefined)check(validCalendar(d.calendar));
- return {next,settings,answers,last:d.lastDay,calendar:d.calendar};
+ return {next,settings,answers,last:d.lastDay};
 }
 function storeTogether(rows){
  const previous=rows.map(([k])=>localStorage.getItem(k));
@@ -956,7 +1008,6 @@ applyTheme();
 $("#ttsRate").value=String(cfg.rate||0.9);
 $("#ttsRate").addEventListener("change",function(){ cfg.rate=parseFloat(this.value)||0.9;if(curAudio){curAudio.defaultPlaybackRate=curAudio.playbackRate=cfg.rate} saveCfg(); toast("朗读语速已设为 "+cfg.rate+"x") });
 /* ---------- navigation state ---------- */
-var now=new Date(), todayT=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
 function nextUndoneWordDay(){
   for(var i=0;i<days.length;i++) if((days[i].type==="s1_words"||days[i].type==="s2_words")&&!st.done[days[i].i]) return days[i].i;
   const next=days.find(d=>d.stage===3&&!st.done[d.i]);return next?next.i:days.length-1;
@@ -1252,7 +1303,6 @@ function listeningControls(lines){
 /* ---------- helpers ---------- */
 function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(arr,r){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
-function md(day){return day.m+"月"+day.d+"日 周"+WD[day.wd]}
 function section(title,note,right){ return h("section",null,h("div",{class:"shead"},h("h3",null,title),right),note&&h("p",{class:"note"},note)); }
 function scoreBox(total){
   var done=0,ok=0,el=h("span",{class:"score"},"共 "+total+" 题");
@@ -1345,7 +1395,7 @@ $("#searchInput").addEventListener("input",function(){
         h("button",{class:"ib","data-tts":true,type:"button",onclick:function(){say(it.k)}},"▶"),star,
         h("button",{class:"tb",type:"button",onclick:function(){
           jumpToWord(it);
-        }},"去那天"))));
+        }},"去词表"))));
   });
   panel.append(ul);
 });
@@ -1386,6 +1436,164 @@ function wordList(words){
   });
   return ol;
 }
+/* Voluntary spaced review, independent of lesson scores and the error notebook. */
+const reviewDialog=$("#reviewDialog");
+function reviewKeys(words){
+ const keys=new Set();
+ for(const w of words){
+  const key=reviewKey(w);
+  if(reviewCatalog.has(key))keys.add(key);
+  else if(w.c===MEAN[w.k])for(const related of reviewByWord.get(w.k)||[])keys.add(related);
+ }
+ return [...keys];
+}
+function dueReviews(today=reviewDay()){
+ const book=st.review;
+ return Object.keys(book).filter(k=>book[k].due<=today).sort((a,b)=>
+  Number(!!book[a].repeat)-Number(!!book[b].repeat)||book[a].due-book[b].due);
+}
+function refreshReviewBadge(){
+ const total=dueReviews().length,button=$("#reviewBtn");
+ button.classList.toggle("due",total>0);
+ button.replaceChildren("今日复习",h("b",null,String(total)));
+ button.setAttribute("aria-label","今日复习，"+total+" 个词待复习");
+ for(const el of document.querySelectorAll(".add-review"))el.refreshReview?.();
+}
+function commitReview(next){
+ if(staleProgress||!persistOne(LS,progressOf({...st,review:next}))){
+  const msg="本次复习变更未保存。请先导出备份，检查存储空间并刷新页面。";
+  if(reviewDialog.open)reviewDialog.querySelector(".review-fail").textContent=msg;
+  else toast(msg);
+  return false;
+ }
+ st.review=next;
+ refreshReviewBadge();
+ return true;
+}
+function reviewControl(words){
+ const keys=reviewKeys(words);
+ if(!keys.length)return null;
+ const add=h("button",{type:"button",class:"tb add-review","aria-haspopup":"dialog",onclick:()=>{
+  const fresh=keys.filter(k=>!st.review[k]);
+  const next={...st.review},today=reviewDay();
+  for(const k of fresh)next[k]={due:today,level:0};
+  if(fresh.length&&!commitReview(next))return;
+  openReview(fresh);
+ }});
+ add.refreshReview=()=>{
+  const n=keys.filter(k=>!st.review[k]).length;
+  add.textContent=n?"加入复习 · "+n+" 词":"已加入 · 查看复习";
+  add.title=n?"把尚未加入的词放进今日复习。已有间隔保持不变。":"查看所有到期的词";
+ };
+ add.refreshReview();
+ return add;
+}
+function reviewDelay(days){
+ return days===1?"明天":days+" 天后";
+}
+function openReview(fresh=[]){
+ if(reviewDialog.open)return;
+ stopSpeech();
+ const queue=dueReviews(),history=[];
+ let flipped=false,notice=fresh.length?"新加入 "+fresh.length+" 个词":"";
+ const button=(label,fn,extra="")=>h("button",{type:"button",class:"tb "+extra,onclick:fn},label);
+ function redraw(focus=true){
+  const today=reviewDay(), total=Object.keys(st.review).length, key=queue[0];
+  const close=button("关闭",()=>reviewDialog.close(),"review-close");
+  const meta=queue.length?"还剩 "+queue.length+" 个词"+(notice||queue.length===total?"":"　·　已安排 "+total+" 个词"):"";
+  const status=h("p",{class:"review-meta",role:"status"},[notice,meta].filter(Boolean).join("　·　"));
+  const foot=h("div",{class:"review-row review-foot"});
+  reviewDialog.replaceChildren(h("div",{class:"review-row"},h("h2",{id:"reviewTitle"},"今日复习"),close),status);
+  let target=close;
+  if(key){
+   const {word:w,source}=reviewCatalog.get(key),current=st.review[key];
+   const delay=reviewIntervals[current.level];
+   const repeated=current.repeat&&current.due===today;
+   const flip=()=>{flipped=!flipped;redraw()};
+   const card=button([h("small",{class:"fc-hint"},source),h("span",{class:"fc-ko",lang:"ko"},w.k),
+     flipped?h("span",{class:"fc-zh"},w.c):h("span",{class:"fc-hint"},"想一想，再点开看中文")],flip,"review-face");
+   card.setAttribute("aria-expanded",String(flipped));
+   reviewDialog.append(card);
+   target=card;
+   if(flipped){
+    add(reviewDialog,formBlock(formFor(w)));
+    reviewDialog.append(h("div",{class:"review-choices"},
+     button(["没记住",h("small",null,repeated?"明天再练":"本轮再练一次")],()=>grade("again"),"review-again"),
+     button(["记住了",h("small",null,reviewDelay(delay)+"复习")],()=>grade("known"),"accent review-known")));
+    target=reviewDialog.querySelector(".review-known");
+   }
+   foot.append(button("▶ 发音",()=>say(w.k),"review-say"),starOf(w.k));
+  }else{
+   const next=Math.min(...Object.values(st.review).map(r=>r.due));
+   const message=total?"下次复习在"+reviewDelay(Math.max(1,next-today))+"，已安排 "+total+" 个词。":
+    "在学过的词表或错词本里点「加入复习」，就能在这里用闪卡自测。";
+   const done=h("div",{class:"review-end"},h("strong",null,total?"今天的复习已完成":"还没有安排复习"),
+    h("p",{class:"review-caption"},message));
+   const control=$("#sheet .add-review");
+   if(!total&&control){
+    target=button("回到词表",()=>{reviewDialog.close();control.scrollIntoView({block:"center"});control.focus({preventScroll:true})},"accent");
+    done.append(target);
+   }else if(!total){
+    target=button("去学习",()=>{reviewDialog.close();goTo(days[nextUndoneWordDay()])},"accent");
+    done.append(target);
+   }
+   reviewDialog.append(done);
+  }
+  if(history.length)foot.append(button("撤销上一步",undo,"review-undo"));
+  else if(fresh.length)foot.append(button("撤销加入",()=>{
+   const next={...st.review};
+   for(const k of fresh)delete next[k];
+   if(commitReview(next))reviewDialog.close();
+  },"review-undo-batch"));
+  if(key)foot.append(button("移出",()=>grade("remove"),"remove-review"));
+  reviewDialog.append(foot,h("p",{class:"review-caption"},"记住后间隔 1、3、7、14、30 天复习。没记住的词本轮再练一次，明天继续。进度只保存在本机。"),
+    h("div",{class:"review-fail",role:"alert"}));
+  if(focus)target.focus({preventScroll:true});
+ }
+ function grade(action){
+  const key=queue[0],prev=st.review[key],next={...st.review},today=reviewDay();
+  const word=reviewCatalog.get(key).word.k;
+  const retry=action==="again"&&!(prev.repeat&&prev.due===today);
+  let message;
+  if(action==="remove"){
+   delete next[key];
+   message="已移出复习";
+  }else if(action==="known"){
+   const delay=reviewIntervals[prev.level];
+   next[key]={due:today+delay,level:Math.min(prev.level+1,reviewIntervals.length-1)};
+   message=reviewDelay(delay)+"复习";
+  }else{
+   next[key]=retry?{due:today,level:0,repeat:true}:{due:today+1,level:0};
+   message=retry?"稍后再练":"明天再练";
+  }
+  if(!commitReview(next))return;
+  stopSpeech();
+  queue.shift();
+  if(retry)queue.push(key);
+  history.push({key,prev,retry});
+  notice=word+" · "+message;
+  flipped=false;
+  redraw();
+ }
+ function undo(){
+  const {key,prev,retry}=history[history.length-1];
+  if(!commitReview({...st.review,[key]:prev}))return;
+  stopSpeech();
+  history.pop();
+  if(retry)queue.pop();
+  queue.unshift(key);
+  notice="已撤销上一步";
+  flipped=true;
+  redraw();
+ }
+ redraw(false);
+ reviewDialog.showModal();
+ (reviewDialog.querySelector(".review-face")||reviewDialog.querySelector("button")).focus({preventScroll:true});
+}
+$("#reviewBtn").addEventListener("click",()=>openReview());
+reviewDialog.addEventListener("close",()=>{stopSpeech();reviewDialog.replaceChildren();refreshReviewBadge()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshReviewBadge()});
+window.addEventListener("focus",refreshReviewBadge);
 function flashcardView(words){
   var idx=0, flipped=false, list=words.slice(), wrap=h("div",{class:"fc-wrap"});
   function draw(){
@@ -1538,7 +1746,7 @@ function wordSection(title,note,words,label){
     if(dictSlot.firstChild){ dictSlot.textContent=""; return; }
     dictSlot.append(dictationBox(words,label,label!=null&&days[sel]?.type!=="s1_words"));
   }},"✍️ 默写本组");
-  var sec=section(title,note,h("div",{class:"tools"},mask,fcBtn,formsBtn,all,dictBtn));
+  var sec=section(title,note,h("div",{class:"tools"},mask,fcBtn,formsBtn,all,reviewControl(words),dictBtn));
   sec.append(dictSlot,ol);
   return sec;
 }
@@ -2118,10 +2326,10 @@ function renderDaily(){
   else title=day.title||"冲刺任务";
   var mark=day.type!=="exam"&&h("button",{class:"mark",type:"button","aria-pressed":st.done[day.i]?"true":"false",onclick:function(){
     if(st.done[day.i]) delete st.done[day.i]; else st.done[day.i]=1; changed(); renderTop(); renderWeeks(); renderDays();
-    mark.setAttribute("aria-pressed",st.done[day.i]?"true":"false"); mark.lastChild.textContent=st.done[day.i]?"今天已完成":"标记为已完成";
-  }},st.done[day.i]?"今天已完成":"标记为已完成");
+    mark.setAttribute("aria-pressed",st.done[day.i]?"true":"false"); mark.lastChild.textContent=st.done[day.i]?"已完成":"标记为已完成";
+  }},st.done[day.i]?"已完成":"标记为已完成");
   root.append(h("div",{class:"dhead"},
-    h("div",null,h("p",null,md(day)+" · 第 "+day.week+" 周 · "+stageName),h("h2",null,title)),mark));
+    h("div",null,h("p",null,"第 "+day.week+" 周 · "+stageName),h("h2",null,title)),mark));
   if(l)root.append(lessonHeader(l));
   if(day.yt){
     root.append(h("div",{class:"notice-bar info",style:"display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between"},
@@ -2278,12 +2486,12 @@ function renderPlanOverview(){
     h("div",{class:"card"},h("b",null,"📖 阅读目标"),h("div",{class:"big"},"60 – 65 分"),h("small",null,"汉字词优势巨大，前 30 题稳拿 50+。")),
     h("div",{class:"card"},h("b",null,"✍️ 写作目标"),h("div",{class:"big"},"35 – 45 分"),h("small",null,"51/52 拿 14 分 + 53 题背模板拿 22+ 分 + 54 题写 250 字拿 10 分。"))
   ));
-  var pSec=section("三阶段 30 周完整排期（天天有日历打卡）","点击按钮直接跳到对应阶段的每日计划：",null);
+  var pSec=section("三阶段学习计划 · 共 30 周","按自己的进度学习，随时跳到对应阶段。",null);
   pSec.append(
     h("div",{class:"phase-row"},
       h("div",{class:"phase-meta"},h("b",null,"阶段一：初级 44 组（W1–W8）"),h("span",{class:"pill"},"已完成 "+s1Done+" / 44 组")),
       h("p",{class:"note"},"初级 44 组，每组 20 项，含复习与搭配。第 8 周分组总复习。"),
-      h("div",{class:"tools"},h("button",{class:"tb accent",type:"button",onclick:function(){sel=nextUndoneWordDay();view="daily";render()}},"进入阶段一日历"))),
+      h("div",{class:"tools"},h("button",{class:"tb accent",type:"button",onclick:function(){sel=nextUndoneWordDay();view="daily";render()}},"继续学习"))),
     h("div",{class:"phase-row p2"},
       h("div",{class:"phase-meta"},h("b",null,"阶段二：中级 4 级 60 组（W9–W23）"),h("span",{class:"pill"},"已完成 "+s2Done+" / 60 组")),
       h("p",{class:"note"},"前四天每天 1 组 25 中级词 + 1 个必考语法；第 5 天 100 词复盘 + 写作模板；第 6 天真题精练；第 7 天错词清零。"),
@@ -2370,7 +2578,7 @@ function renderBook(){
     if(w.p&&w.p!==w.q){ if(w.L){ au=audioBox(w.p); body.push(au.bar,au.script) } else body.push(h("div",{class:"pass",lang:"ko"},w.p)); }
     var card=qCard(i+1,{kind:w.L?"듣기":null,ins:w.q,insKo:!!w.ik,insZh:w.z,body:body,opts:w.o,optKo:!!w.ok,a:w.a,onDone:au&&au.reveal,
       extra:translated?function(){return h("div",{class:"ans"},h("p",{class:"zh"},translated))}:null},function(){});
-    var meta=h("div",{class:"bmeta"},h("button",{type:"button",class:"tb",title:"回到这一天",onclick:()=>{
+    var meta=h("div",{class:"bmeta"},h("button",{type:"button",class:"tb",title:"回到原题",onclick:()=>{
       goTo(d);const match=Array.from(document.querySelectorAll("#sheet .q[data-key]")).find(el=>el.dataset.key===it.key&&el.querySelector(".qt b")?.textContent===w.q);
       if(match){match.classList.add("focus-study");match.scrollIntoView({block:"center"})}
     }},origin+" ↗"),h("span",null,w.s),h("span",{class:"bwas"},"曾选 "+CIRC[w.k]),
@@ -2384,6 +2592,7 @@ function renderBook(){
 }
 /* ---------- header, weeks, days ---------- */
 function updateHeaderBadges(){
+  refreshReviewBadge();
   var nWrong=wrongItems().filter(function(x){return !x.w.m}).length;
   var nHard=Object.keys(st.hard).length;
   $("#bookSub").textContent="错词 "+nHard+" · 错题 "+nWrong;
@@ -2394,10 +2603,6 @@ function updateHeaderBadges(){
 }
 function renderTop(){
   $("#eyebrow").textContent=cfg.title;
-  var p=cfg.exam.split("-"), examT=Date.UTC(+p[0],+p[1]-1,+p[2]);
-  var left=Math.round((examT-todayT)/DAY), c=$("#count"); c.textContent="";
-  if(left>0) add(c,[h("b",null,left),h("span",null,"天后考试",h("br"),cfg.exam)]);
-  else add(c,[h("span",null,"点击设置日期",h("br"),cfg.exam)]);
   var s1=days.filter(function(d){return d.type==="s1_words"&&st.done[d.i]}).length;
   var s2=days.filter(function(d){return d.type==="s2_words"&&st.done[d.i]}).length;
   var wordsDone=s1*20+s2*25;
@@ -2412,12 +2617,12 @@ function renderWeeks(){
   if(!show) return;
   nav.textContent="";
   for(var w=1;w<=30;w++)(function(w){
-    var ds=weekDays(w), a=ds[0], b=ds[ds.length-1];
+    var ds=weekDays(w), a=ds[0];
     var doneInW=ds.filter(function(x){return st.done[x.i]}).length;
     var sc=a.stage===1?"s1":a.stage===2?"s2":"s3";
     var stTag=a.stage===1?"初":a.stage===2?"中":"冲";
     nav.append(h("button",{class:"wk "+sc,type:"button","aria-current":days[sel].week===w?"true":"false",onclick:function(){ sel=a.i; render(); }},
-      h("b",null,"W"+w+" · "+stTag),h("small",null,doneInW+"/"+ds.length+" · "+a.m+"/"+a.d)));
+      h("b",null,"W"+w+" · "+stTag),h("small",null,"已完成 "+doneInW+"/"+ds.length)));
   })(w);
   var cur=nav.querySelector('[aria-current="true"]');
   if(cur&&nav.scrollWidth>nav.clientWidth) nav.scrollLeft=cur.offsetLeft-nav.offsetLeft-24;
@@ -2426,7 +2631,7 @@ function renderDays(){
   var box=$("#days"); box.hidden=(view!=="daily");
   if(box.hidden) return;
   box.textContent="";
-  weekDays(days[sel].week).forEach(function(day){
+  weekDays(days[sel].week).forEach(function(day,index){
     var circle="", tag="";
     if(day.type==="s1_words"){ circle=day.seq||(day.set+1); tag=SETS[day.set].t.slice(0,4); }
     else if(day.type==="s1_review"){ circle="测"; tag="周测"; }
@@ -2440,11 +2645,11 @@ function renderDays(){
     else if(day.type==="s3_analyze"){ circle="写"; tag="复盘+53"; }
     else if(day.type==="s3_vocab"){ circle="词"; tag="抽测"; }
     else if(day.type==="s3_rest"){ circle="休"; tag="考前"; }
-    else { circle="考"; tag="考试日"; }
-    var cls="dot"+(st.done[day.i]?" done":"")+(day.t===todayT?" today":"");
+    else { circle="结"; tag="复盘"; }
+    var cls="dot"+(st.done[day.i]?" done":"");
     box.append(h("button",{class:cls,type:"button","aria-current":day.i===sel?"true":"false",
       onclick:function(){sel=day.i;renderDays();renderDaily()}},
-      h("small",null,day.m+"/"+day.d+" 周"+WD[day.wd]),h("span",{class:"c"},circle),h("span",{class:"tag"},tag)));
+      h("small",null,st.done[day.i]?"已完成":"任务 "+(index+1)),h("span",{class:"c"},circle),h("span",{class:"tag"},tag)));
   });
 }
 function render(){
@@ -2471,9 +2676,8 @@ $("#themeBtn").addEventListener("click",function(){
   toast(cfg.theme==="dark"?"已切换到深色模式":"已切换到浅色模式");
 });
 /* ---------- settings & backup ---------- */
-function openSettings(){ stopSpeech();$("#cfgTitle").value=cfg.title; $("#cfgExam").value=cfg.exam; $("#settingsModal").hidden=false; }
+function openSettings(){ stopSpeech();$("#cfgTitle").value=cfg.title; $("#settingsModal").hidden=false; }
 $("#settingsBtn").addEventListener("click",openSettings);
-$("#count").addEventListener("click",openSettings);
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){
   if(!$("#settingsModal").hidden){$("#settingsModal").hidden=true;$("#settingsBtn").focus()}
@@ -2484,15 +2688,12 @@ document.addEventListener("keydown",e=>{
 $("#closeModal").addEventListener("click",function(){$("#settingsModal").hidden=true});
 $("#cancelModal").addEventListener("click",function(){$("#settingsModal").hidden=true});
 $("#settingsModal").addEventListener("click",function(e){ if(e.target===this) this.hidden=true; });
-document.querySelectorAll("[data-preset]").forEach(function(b){
-  b.addEventListener("click",function(){ var p=this.getAttribute("data-preset").split("|"); $("#cfgExam").value=p[0]; $("#cfgTitle").value=p[1]; });
-});
 $("#saveSettings").addEventListener("click",function(){
-  cfg.title=$("#cfgTitle").value.trim()||cfg.title; cfg.exam=$("#cfgExam").value;
-  saveCfg(); renderTop(); $("#settingsModal").hidden=true; toast("目标考试已更新");
+  cfg.title=$("#cfgTitle").value.trim()||cfg.title;
+  saveCfg(); renderTop(); $("#settingsModal").hidden=true; toast("学习目标已更新");
 });
 $("#exportBtn").addEventListener("click",function(){
- const data={courseVersion:5,st:progressOf(st),ans:ANS,cfg:cfg,lastDay:sel,calendar:days.map(day=>day.t)};
+ const data={courseVersion:5,st:progressOf(st),ans:ANS,cfg:cfg,lastDay:sel};
  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
  const link=h("a",{href:url,download:"TOPIK备考本进度_"+todayStr()+".json",hidden:true});
  document.body.append(link);link.click();link.remove();
@@ -2515,14 +2716,13 @@ $("#importFile").addEventListener("change",async function(){
  const {next,settings,answers,last}=data;
  if(externalProgress){toast("其他页面已更新进度。请先刷新再导入。");return}
  const count=v=>Object.keys(v).length;
- if(!confirm("确定用备份替换本机进度？\n\n已完成天数　"+count(st.done)+" → "+count(next.done)+"\n错词数　"+count(st.hard)+" → "+count(next.hard)+"\n默写次数　"+st.dict.length+" → "+next.dict.length+"\n\n如需保留本机记录，请先取消并导出备份。"))return;
+ if(!confirm("确定用备份替换本机进度？\n\n已完成任务　"+count(st.done)+" → "+count(next.done)+"\n错词数　"+count(st.hard)+" → "+count(next.hard)+"\n默写次数　"+st.dict.length+" → "+next.dict.length+"\n复习词数　"+count(st.review)+" → "+count(next.review)+"\n\n如需保留本机记录，请先取消并导出备份。"))return;
  try{
   const rows=[[LS,JSON.stringify(progressOf(next))],[LSA,JSON.stringify(answers)],[LSCFG,JSON.stringify(settings)],[LSA+"-practice5","1"]];
 
-  if(data.calendar)rows.push([LS+"-dates",JSON.stringify(data.calendar)]);
   storeTogether(rows);
  }catch(e){toast("浏览器无法写入备份。已停止导入，请检查本机存储空间。");return}
- staleProgress=false;$("#saveWarning")?.remove();setCalendar(data.calendar);st=next;ANS=answers;cfg=settings;drafts.clear();applyTheme();
+ staleProgress=false;$("#saveWarning")?.remove();st=next;ANS=answers;cfg=settings;drafts.clear();applyTheme();
  $("#ttsRate").value=String(cfg.rate);refreshVoices();
  sel=last??nextUndoneWordDay();view="daily";$("#settingsModal").hidden=true;
  render();toast("已恢复学习进度、答题记录和设置。");
